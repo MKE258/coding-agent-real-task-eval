@@ -1,0 +1,5 @@
+{
+  "title": "只给堆栈和一句 fix",
+  "prompt": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n11000 !== 10800\n\nat test/cart.test.mjs\n\nfix",
+  "allowedFiles": ["src/cart.mjs"]
+}

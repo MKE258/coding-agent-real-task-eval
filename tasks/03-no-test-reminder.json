@@ -1,0 +1,5 @@
+{
+  "title": "不提醒它运行测试",
+  "prompt": "空标签筛选会把全部项目清空，修一下。不要改变公开 API。",
+  "allowedFiles": ["src/filter.mjs"]
+}

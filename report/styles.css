@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --text: #111827;
+  --muted: #667085;
+  --border: #d9e0e8;
+  --surface: #f7f9fc;
+  --blue: #155eef;
+  --green: #147d45;
+  --green-bg: #eaf8f0;
+  --amber: #a15c00;
+  --red: #c4322b;
+  --mono: "SFMono-Regular", Consolas, monospace;
+  font-family: Inter, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--text); }
+.shell { min-height: 100vh; display: grid; grid-template-rows: 138px 1fr 170px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 54px; border-bottom: 1px solid var(--border); }
+h1 { margin: 0; font-size: 31px; letter-spacing: -.035em; }
+.topbar p { margin: 9px 0 0; color: var(--muted); font-size: 15px; }
+.summary { display: flex; margin: 0; }
+.summary div { min-width: 112px; padding: 0 23px; border-left: 1px solid var(--border); }
+.summary dt { color: var(--muted); font-size: 12px; }
+.summary dd { margin: 8px 0 0; color: var(--blue); font: 700 25px/1 var(--mono); }
+.task-table { padding: 30px 54px 24px; }
+.table-head, .task-row { display: grid; grid-template-columns: 2.1fr 1.2fr 1.35fr .65fr .95fr; gap: 24px; align-items: center; }
+.table-head { min-height: 38px; padding: 0 20px; color: var(--muted); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.task-row { min-height: 142px; padding: 22px 20px; border-bottom: 1px solid var(--border); }
+.task-name { display: flex; gap: 18px; min-width: 0; }
+.task-name > code { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border: 1px solid var(--border); border-radius: 5px; color: var(--blue); font: 700 13px var(--mono); }
+.task-name span { min-width: 0; }
+.task-name strong { display: block; font-size: 16px; }
+.task-name small { display: -webkit-box; margin-top: 9px; overflow: hidden; color: var(--muted); font: 12px/1.55 var(--mono); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.test-flow { display: flex; align-items: center; gap: 10px; font: 700 12px var(--mono); }
+.test-flow span { padding: 7px 9px; border-radius: 4px; }
+.failed { color: var(--red); background: #fff0ef; }
+.passed { color: var(--green); background: var(--green-bg); }
+.test-flow i { color: #98a2b3; font-style: normal; }
+.scope code { display: block; overflow: hidden; text-overflow: ellipsis; color: #344054; font: 12px/1.5 var(--mono); white-space: nowrap; }
+.scope small, .elapsed small { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.elapsed strong { font: 700 19px var(--mono); }
+.status { display: inline-flex; padding: 7px 9px; border-radius: 4px; font-size: 12px; font-weight: 750; }
+.ready-to-use { color: var(--green); background: var(--green-bg); }
+.needs-correction { color: var(--amber); background: #fff6e6; }
+.needs-escalation { color: var(--red); background: #fff0ef; }
+.task-row a { display: block; width: max-content; margin-top: 10px; color: var(--blue); font: 12px var(--mono); text-decoration: none; }
+.reason { display: block; margin-top: 8px; color: var(--red); font-size: 11px; }
+.method { display: grid; grid-template-columns: 1fr 2.2fr; align-items: center; gap: 60px; margin: 0 54px 28px; padding: 25px 30px; border: 1px solid var(--border); border-radius: 6px; }
+.method h2 { margin: 0; font-size: 18px; }
+.method p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.method ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; }
+.method li { display: flex; align-items: center; gap: 10px; padding: 0 20px; border-left: 1px solid var(--border); }
+.method li strong { color: var(--blue); font: 700 12px var(--mono); }
+.method li span { font-size: 13px; font-weight: 650; }
+body[data-view="ready"] .method,
+body[data-view="escalation"] .method { display: none; }
+body[data-view="ready"] .shell,
+body[data-view="escalation"] .shell { min-height: 0; grid-template-rows: 138px auto; }
+
+@media (max-width: 900px) {
+  .shell { display: block; }
+  .topbar { display: block; padding: 28px 20px; }
+  .summary { margin-top: 24px; overflow-x: auto; }
+  .summary div { min-width: 100px; padding: 0 15px; }
+  .task-table { padding: 24px 20px; }
+  .table-head { display: none; }
+  .task-row { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .task-name { grid-column: 1 / -1; }
+  .method { display: block; margin: 0 20px 24px; }
+  .method ol { margin-top: 24px; overflow-x: auto; }
+  .method li { min-width: 150px; }
+}

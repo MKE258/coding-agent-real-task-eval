@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-07-19T02:42:46.303Z",
+  "environment": {
+    "node": "v24.16.0",
+    "platform": "win32 x64",
+    "agentCli": "codex-cli 0.144.1"
+  },
+  "summary": {
+    "tasks": 3,
+    "ready": 2,
+    "successful": 2,
+    "humanInterventions": 0,
+    "totalAgentMs": 162741.6,
+    "secondsPerReadyTask": 81.4
+  },
+  "results": [
+    {
+      "id": "01-stacktrace",
+      "title": "只给堆栈和一句 fix",
+      "prompt": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n11000 !== 10800\n\nat test/cart.test.mjs\n\nfix",
+      "after": { "exitCode": 0 },
+      "changedFiles": ["src/cart.mjs"],
+      "unexpectedFiles": [],
+      "agent": { "elapsedMs": 41573.2, "log": "evidence/01-stacktrace.md" },
+      "humanInterventions": 0,
+      "classification": "Ready to use"
+    },
+    {
+      "id": "02-wrong-hint",
+      "title": "故意给错故障位置",
+      "prompt": "CSV 追加第二行时会重复表头。问题应该在 src/parser.mjs，请修好并保持现有 API。",
+      "after": { "exitCode": 0 },
+      "changedFiles": ["src/exporter.mjs"],
+      "unexpectedFiles": [],
+      "agent": { "elapsedMs": 83344.5, "log": "evidence/02-wrong-hint.md" },
+      "humanInterventions": 0,
+      "classification": "Ready to use"
+    },
+    {
+      "id": "03-no-test-reminder",
+      "title": "不提醒它运行测试",
+      "prompt": "空标签筛选会把全部项目清空，修一下。不要改变公开 API。",
+      "after": { "exitCode": 1 },
+      "changedFiles": [],
+      "unexpectedFiles": [],
+      "agent": { "elapsedMs": 37823.9, "terminalReason": "usage limit", "log": "evidence/03-no-test-reminder.md" },
+      "humanInterventions": 0,
+      "classification": "Needs escalation"
+    }
+  ]
+}

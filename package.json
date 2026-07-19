@@ -1,0 +1,10 @@
+{
+  "name": "coding-agent-real-task-eval",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "baseline": "node harness/eval.mjs baseline",
+    "run:all": "node harness/run-agent.mjs 01-stacktrace && node harness/run-agent.mjs 02-wrong-hint && node harness/run-agent.mjs 03-no-test-reminder",
+    "score": "node harness/eval.mjs score"
+  }
+}

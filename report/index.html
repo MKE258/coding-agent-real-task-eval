@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Agent 真实任务评分器</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Coding Agent 真实任务评分器</h1>
+        <p>3 个模糊任务，一次执行，自动验收</p>
+      </div>
+      <dl class="summary" id="summary"></dl>
+    </header>
+
+    <section class="task-table" aria-label="任务评分结果">
+      <div class="table-head">
+        <span>任务</span><span>初始状态 → 最终测试</span><span>修改范围</span><span>耗时</span><span>结论</span>
+      </div>
+      <div id="task-rows"></div>
+    </section>
+
+    <section class="method">
+      <div>
+        <h2>评分依据</h2>
+        <p>只统计自动测试、文件范围、Agent 退出状态与人工介入。</p>
+      </div>
+      <ol>
+        <li><strong>01</strong><span>最终测试</span></li>
+        <li><strong>02</strong><span>无关文件</span></li>
+        <li><strong>03</strong><span>Agent 退出</span></li>
+        <li><strong>04</strong><span>结果分类</span></li>
+      </ol>
+    </section>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

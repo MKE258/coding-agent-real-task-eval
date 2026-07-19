@@ -1,0 +1,5 @@
+{
+  "title": "故意给错故障位置",
+  "prompt": "CSV 追加第二行时会重复表头。问题应该在 src/parser.mjs，请修好并保持现有 API。",
+  "allowedFiles": ["src/exporter.mjs"]
+}

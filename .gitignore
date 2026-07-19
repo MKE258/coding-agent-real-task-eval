@@ -1,0 +1,5 @@
+baseline.json
+runs/
+output/
+.playwright-cli/
+01-scoreboard.png
